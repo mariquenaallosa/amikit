@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import ConfirmationPage from '../../components/order/ConfirmationPage';
+---
+
+<Base
+  title="Pedido recibido | AmiKit"
+  description="Tu pedido está registrado. Mandanos el mensaje por WhatsApp y lo confirmamos."
+>
+  <ConfirmationPage client:load />
+  <noscript>
+    <p class="container" style="padding-block: 2rem">
+      Para ver tu pedido necesitás activar JavaScript. <a href="/">Volver al inicio</a>.
+    </p>
+  </noscript>
+  <div class="wave-stripe" aria-hidden="true"></div>
+</Base>
