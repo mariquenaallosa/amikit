@@ -1,7 +1,8 @@
 import { formatARS, productAvailable, productPrice } from '../../domain';
 import type { CustomKitLine, Product } from '../../domain';
-import { ChevronUpIcon, GiftIcon, TrashIcon } from './icons';
+import { ChevronUpIcon, TrashIcon } from './icons';
 import { Stepper } from './Stepper';
+import { GiftBoxPreview } from './GiftBoxPreview';
 
 interface Props {
   lines: CustomKitLine[];
@@ -21,33 +22,51 @@ function unitsText(units: number): string {
 }
 
 /**
- * The customer's box. Desktop: a sticky yellow panel beside the grid. Mobile:
- * a bottom bar with count, total and the main action; the list opens above it.
+ * The customer's box.
+ * Desktop: a sticky high-contrast panel beside the grid showing live fullness,
+ * products, steppers, and order action.
+ * Mobile: a floating bottom bar with count, total, toggle and order CTA,
+ * expanding upward to review box contents.
  */
 export function BoxPanel({ lines, products, units, total, open, onToggle, onChange, onClear }: Props) {
   const empty = lines.length === 0;
   const hasUnits = units > 0;
 
   return (
-    <aside className="box" aria-label="Tu caja" data-open={open ? 'true' : undefined} data-empty={empty ? 'true' : undefined}>
+    <aside
+      className="box"
+      aria-label="Tu caja"
+      data-open={open ? 'true' : undefined}
+      data-empty={empty ? 'true' : undefined}
+    >
       <div className="box-body" id="box-body">
         <div className="box-head">
-          <h2>Tu caja</h2>
+          <div className="box-head-title">
+            <h2>Tu caja</h2>
+            {hasUnits && <span className="box-units-badge num">{unitsText(units)}</span>}
+          </div>
           {!empty && (
-            <button type="button" className="box-clear" onClick={onClear}>
+            <button
+              type="button"
+              className="box-clear"
+              onClick={onClear}
+              aria-label="Vaciar todos los productos de la caja"
+            >
               <TrashIcon />
-              Vaciar caja
+              <span>Vaciar caja</span>
             </button>
           )}
         </div>
 
+        {/* Gift Box Preview: shows the iconic yellow box with wave ribbon & fullness */}
+        <GiftBoxPreview units={units} lines={lines} />
+
         {empty ? (
           <div className="box-empty">
-            <GiftIcon />
-            <p>Todavía no sumaste nada. Elegí productos y los vas viendo acá con el total.</p>
+            <p>Elegí productos del catálogo y los vas a ver acá listados con el total en tiempo real.</p>
           </div>
         ) : (
-          <ul className="box-lines">
+          <ul className="box-lines" aria-label="Productos en tu caja">
             {lines.map((line) => {
               const product = products.get(line.productId);
               if (!product) return null;
@@ -57,23 +76,25 @@ export function BoxPanel({ lines, products, units, total, open, onToggle, onChan
                   <div className="box-line-info">
                     <span className="box-line-name">{product.name}</span>
                     <span className="box-line-price num">
-                      {formatARS(unit)} c/u · {formatARS(unit * line.quantity)}
+                      {formatARS(unit)} c/u · <strong className="num">{formatARS(unit * line.quantity)}</strong>
                     </span>
                   </div>
-                  <Stepper
-                    name={product.name}
-                    quantity={line.quantity}
-                    max={productAvailable(product)}
-                    onChange={(q) => onChange(product.id, q)}
-                  />
-                  <button
-                    type="button"
-                    className="box-remove"
-                    aria-label={`Sacar ${product.name} de la caja`}
-                    onClick={() => onChange(product.id, 0)}
-                  >
-                    <TrashIcon />
-                  </button>
+                  <div className="box-line-controls">
+                    <Stepper
+                      name={product.name}
+                      quantity={line.quantity}
+                      max={productAvailable(product)}
+                      onChange={(q) => onChange(product.id, q)}
+                    />
+                    <button
+                      type="button"
+                      className="box-remove"
+                      aria-label={`Sacar ${product.name} de la caja`}
+                      onClick={() => onChange(product.id, 0)}
+                    >
+                      <TrashIcon />
+                    </button>
+                  </div>
                 </li>
               );
             })}
@@ -95,7 +116,9 @@ export function BoxPanel({ lines, products, units, total, open, onToggle, onChan
           </span>
           <span className="box-chevron" data-open={open ? 'true' : undefined}>
             <ChevronUpIcon />
-            <span className="visually-hidden">{open ? 'Ocultar detalle de la caja' : 'Ver detalle de la caja'}</span>
+            <span className="visually-hidden">
+              {open ? 'Ocultar detalle de la caja' : 'Ver detalle de la caja'}
+            </span>
           </span>
         </button>
 

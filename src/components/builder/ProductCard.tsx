@@ -14,19 +14,29 @@ function photoOf(product: Product): string | null {
   return product.photo?.trim() || product.variants.find((v) => v.photo?.trim())?.photo?.trim() || null;
 }
 
-/** Branded stand-in for products without a photo: the yellow box on the red and blue table. */
+/** Branded stand-in for products without a photo: AmiKit yellow gift box on soft mist ground. */
 function PhotoPlaceholder() {
   return (
-    <>
-      <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-        <rect width="120" height="120" fill="#e8482c" />
-        <path d="M0 0H120L0 84Z" fill="#1a35a0" />
-        <rect x="24" y="38" width="72" height="44" rx="3" fill="#f5d90a" />
-        <path d="M18 38H102L96 24H24Z" fill="#d9bd00" />
-        <rect x="54" y="38" width="12" height="44" fill="#c0e64c" />
+    <div className="product-photo-placeholder">
+      <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false" className="placeholder-svg">
+        <rect width="160" height="160" fill="#f4f6fd" />
+        <circle cx="80" cy="80" r="54" fill="#e7ebf8" opacity="0.8" />
+        {/* Miniature yellow box */}
+        <rect x="52" y="66" width="56" height="42" rx="4" fill="#f5d90a" stroke="#1b1a3a" strokeWidth="2" />
+        <rect x="74" y="66" width="12" height="42" fill="#1f3fbf" />
+        {/* Lid */}
+        <rect x="48" y="58" width="64" height="12" rx="3" fill="#f5d90a" stroke="#1b1a3a" strokeWidth="2" />
+        <rect x="74" y="58" width="12" height="12" fill="#1f3fbf" />
+        {/* Ribbon bow */}
+        <path d="M80 58 C72 48 64 54 78 57 Z" fill="#1f3fbf" stroke="#1b1a3a" strokeWidth="1.5" />
+        <path d="M80 58 C88 48 96 54 82 57 Z" fill="#1f3fbf" stroke="#1b1a3a" strokeWidth="1.5" />
+        <circle cx="80" cy="58" r="3" fill="#c0e64c" />
+        {/* Confetti & sparkles */}
+        <text x="116" y="54" fontSize="14" fill="#1f3fbf" fontWeight="bold">✦</text>
+        <text x="34" y="76" fontSize="12" fill="#c0e64c" fontWeight="bold">✦</text>
       </svg>
       <span className="product-photo-label">Foto próximamente</span>
-    </>
+    </div>
   );
 }
 
@@ -58,13 +68,17 @@ export const ProductCard = memo(function ProductCard({ product, quantity, onChan
   return (
     <li className="product" data-sold-out={soldOut ? 'true' : undefined}>
       <div className="product-photo">
-        {photo ? <img src={photo} alt="" width="240" height="240" loading="lazy" decoding="async" /> : <PhotoPlaceholder />}
+        {photo ? (
+          <img src={photo} alt="" width="240" height="240" loading="lazy" decoding="async" />
+        ) : (
+          <PhotoPlaceholder />
+        )}
       </div>
 
       <div className="product-body">
         <div className="product-head">
           <h3>{product.name}</h3>
-          {product.example && <span className="tag-example">Ejemplo</span>}
+          {product.example && <span className="tag-example">Muestra</span>}
         </div>
 
         <p className="product-meta">
@@ -73,7 +87,8 @@ export const ProductCard = memo(function ProductCard({ product, quantity, onChan
             {formatARS(lowest)}
           </span>
           <span className="product-stock" data-state={soldOut ? 'out' : 'in'}>
-            {availabilityLabel(!soldOut)}
+            <span className="product-stock-dot" aria-hidden="true" />
+            <span>{availabilityLabel(!soldOut)}</span>
           </span>
         </p>
 
@@ -102,13 +117,13 @@ export const ProductCard = memo(function ProductCard({ product, quantity, onChan
               onClick={() => change(1)}
             >
               <PlusIcon />
-              Sumar a mi caja
+              <span>Sumar a mi caja</span>
             </button>
           ) : (
-            <>
+            <div className="product-stepper-wrap">
               <Stepper ref={plusRef} name={product.name} quantity={quantity} max={max} onChange={change} />
               {quantity >= max && <span className="product-max">Es todo lo que hay</span>}
-            </>
+            </div>
           )}
         </div>
       </div>

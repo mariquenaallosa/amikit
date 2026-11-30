@@ -18,6 +18,7 @@ import {
 } from '../../domain';
 import type { CustomKitLine, Product } from '../../domain';
 import { BoxPanel } from './BoxPanel';
+import { BuilderProgress } from './BuilderProgress';
 import { GiftIcon, SearchIcon } from './icons';
 import { ProductCard } from './ProductCard';
 import './builder.css';
@@ -163,146 +164,152 @@ export default function Builder({ initialProducts }: Props) {
         : `${current.total === 1 ? '1 producto' : `${current.total} productos`} para la búsqueda.`;
 
   return (
-    <div className="builder container" data-has-items={units > 0 ? 'true' : undefined}>
-      <div className="builder-intro">
-        <h1>Armá tu kit</h1>
-        <p>
-          Elegí los productos y mirá el total mientras sumás. El precio es la suma de lo que elijas, sin
-          costo extra por la caja.
-        </p>
-        <p className="builder-variant-note">
-          Si un producto viene en varias opciones (aroma, sabor o tono), elegimos una al armar tu caja y te
-          lo confirmamos por WhatsApp.
-        </p>
-      </div>
+    <div className="builder-surface">
+      <div className="builder container" data-has-items={units > 0 ? 'true' : undefined}>
+        {/* Step Progress Indicator */}
+        <BuilderProgress units={units} boxOpen={open} onOpenBox={() => setOpen(true)} />
 
-      {baseKit && (
-        <div className="notice notice-base" role="note">
-          <GiftIcon />
+        <div className="builder-intro">
+          <span className="builder-eyebrow">Personalización total</span>
+          <h1>Armá tu kit</h1>
           <p>
-            Partís del kit {baseKit.name}. El precio ahora es la suma de los productos:{' '}
-            <strong className="num">{formatARS(total)}</strong> (el kit armado cuesta{' '}
-            <span className="num">{formatARS(baseKit.price)}</span>).
+            Elegí los productos y mirá el total mientras sumás. El precio es la suma de lo que elijas, sin costo extra por la caja.
+          </p>
+          <p className="builder-variant-note">
+            Si un producto viene en varias opciones (aroma, sabor o tono), elegimos una al armar tu caja y te lo confirmamos por WhatsApp.
           </p>
         </div>
-      )}
 
-      {notice && (
-        <div className="notice notice-warn" role="status">
-          <p>{notice}</p>
-          <button type="button" className="notice-close" onClick={() => setNotice('')}>
-            Entendido
-          </button>
-        </div>
-      )}
-
-      <div className="builder-layout">
-        <section className="builder-catalog" aria-labelledby="productos-titulo">
-          <h2 id="productos-titulo" className="visually-hidden" ref={gridTop} tabIndex={-1}>
-            Productos
-          </h2>
-
-          <div className="search">
-            <label htmlFor="buscar-producto">Buscar un producto</label>
-            <div className="search-field">
-              <SearchIcon />
-              <input
-                id="buscar-producto"
-                type="search"
-                value={query}
-                autoComplete="off"
-                placeholder="Por ejemplo: crema, coco, protector"
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setPage(1);
-                }}
-              />
-            </div>
+        {baseKit && (
+          <div className="notice notice-base" role="note">
+            <GiftIcon />
+            <p>
+              Partís del kit <strong>{baseKit.name}</strong>. El precio ahora es la suma de los productos:{' '}
+              <strong className="num">{formatARS(total)}</strong> (el kit armado cuesta{' '}
+              <span className="num">{formatARS(baseKit.price)}</span>).
+            </p>
           </div>
+        )}
 
-          {units === 0 && (
-            <p className="builder-start">
-              Tu caja está vacía. Sumá el primer producto y empezá a armarla.
-            </p>
-          )}
-          {hasExamples && (
-            <p className="builder-example-note">
-              “Ejemplo” marca productos de muestra: el catálogo final se confirma por WhatsApp.
-            </p>
-          )}
+        {notice && (
+          <div className="notice notice-warn" role="status">
+            <p>{notice}</p>
+            <button type="button" className="notice-close" onClick={() => setNotice('')}>
+              Entendido
+            </button>
+          </div>
+        )}
 
-          {current.total === 0 ? (
-            <div className="no-results">
-              <p>
-                {query.trim() === ''
-                  ? 'Todavía no hay productos para mostrar.'
-                  : `No encontramos productos para “${query.trim()}”. Probá con otra palabra o mirá todo el catálogo.`}
-              </p>
-              {query.trim() !== '' && (
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => {
-                    setQuery('');
+        <div className="builder-layout">
+          <section className="builder-catalog" aria-labelledby="productos-titulo">
+            <h2 id="productos-titulo" className="visually-hidden" ref={gridTop} tabIndex={-1}>
+              Productos
+            </h2>
+
+            <div className="search">
+              <label htmlFor="buscar-producto">Buscar un producto</label>
+              <div className="search-field">
+                <SearchIcon />
+                <input
+                  id="buscar-producto"
+                  type="search"
+                  value={query}
+                  autoComplete="off"
+                  placeholder="Por ejemplo: crema, coco, protector..."
+                  onChange={(event) => {
+                    setQuery(event.target.value);
                     setPage(1);
                   }}
-                >
-                  Borrar búsqueda
-                </button>
-              )}
-            </div>
-          ) : (
-            <ul className="product-grid">
-              {current.items.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  quantity={quantityOf(lines, product.id)}
-                  onChange={changeQuantity}
                 />
-              ))}
-            </ul>
-          )}
+              </div>
+            </div>
 
-          {current.showPagination && (
-            <nav className="pagination" aria-label="Paginación de productos">
-              <button
-                type="button"
-                className="page-btn"
-                disabled={current.page <= 1}
-                onClick={() => goToPage(current.page - 1)}
-              >
-                Anterior
-              </button>
-              <span className="page-status num" aria-current="page">
-                Página {current.page} de {current.pageCount}
-              </span>
-              <button
-                type="button"
-                className="page-btn"
-                disabled={current.page >= current.pageCount}
-                onClick={() => goToPage(current.page + 1)}
-              >
-                Siguiente
-              </button>
-            </nav>
-          )}
-        </section>
+            {units === 0 && (
+              <p className="builder-start">
+                Tu caja está vacía. Sumá el primer producto y empezá a armarla.
+              </p>
+            )}
+            {hasExamples && (
+              <p className="builder-example-note">
+                “Muestra” marca productos de referencia: el contenido final lo confirmamos con vos por WhatsApp.
+              </p>
+            )}
 
-        <BoxPanel
-          lines={lines}
-          products={byId}
-          units={units}
-          total={total}
-          open={open}
-          onToggle={() => setOpen((value) => !value)}
-          onChange={changeQuantity}
-          onClear={clearBox}
-        />
-      </div>
+            {current.total === 0 ? (
+              <div className="no-results">
+                <p>
+                  {query.trim() === ''
+                    ? 'Todavía no hay productos para mostrar.'
+                    : `No encontramos productos para “${query.trim()}”. Probá con otra palabra o mirá todo el catálogo.`}
+                </p>
+                {query.trim() !== '' && (
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => {
+                      setQuery('');
+                      setPage(1);
+                    }}
+                  >
+                    Borrar búsqueda
+                  </button>
+                )}
+              </div>
+            ) : (
+              <ul className="product-grid">
+                {current.items.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    quantity={quantityOf(lines, product.id)}
+                    onChange={changeQuantity}
+                  />
+                ))}
+              </ul>
+            )}
 
-      <div className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
-        {liveSummary} {resultsSummary}
+            {current.showPagination && (
+              <nav className="pagination" aria-label="Paginación de productos">
+                <button
+                  type="button"
+                  className="page-btn"
+                  disabled={current.page <= 1}
+                  onClick={() => goToPage(current.page - 1)}
+                  aria-label="Página anterior"
+                >
+                  Anterior
+                </button>
+                <span className="page-status num" aria-current="page">
+                  Página {current.page} de {current.pageCount}
+                </span>
+                <button
+                  type="button"
+                  className="page-btn"
+                  disabled={current.page >= current.pageCount}
+                  onClick={() => goToPage(current.page + 1)}
+                  aria-label="Página siguiente"
+                >
+                  Siguiente
+                </button>
+              </nav>
+            )}
+          </section>
+
+          <BoxPanel
+            lines={lines}
+            products={byId}
+            units={units}
+            total={total}
+            open={open}
+            onToggle={() => setOpen((value) => !value)}
+            onChange={changeQuantity}
+            onClear={clearBox}
+          />
+        </div>
+
+        <div className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
+          {liveSummary} {resultsSummary}
+        </div>
       </div>
     </div>
   );
