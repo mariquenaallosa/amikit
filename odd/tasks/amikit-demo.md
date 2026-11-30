@@ -9,7 +9,7 @@ Build the AmiKit demo site (public + admin) per `docs/discovery.md` section 7 an
 - Artifacts in English; UI copy in neutral Argentine Spanish (the site's audience). Never promise installments, online payment, or computed shipping.
 - Unconfirmed products are labeled as examples. Kit recipes/prices from `asset/` are client-provided.
 - Visual world: pinned by brand (see PRODUCT.md Brand Commitments). Surface brief holds the direction contract.
-- Git: project is NOT a git repository, so work-unit commits are pending (user decision).
+- Git: repository initialized; work-unit commits on feat/amikit-demo.
 - ~400 changed lines per task is a planning heuristic only.
 
 ## Authorized scope
@@ -29,10 +29,10 @@ Local file creation under `/home/quena/Documentos/amikit` (src, public, tests, c
 - Mobile-first at 390px and desktop at 1280px with no overflow.
 
 ## Progress
-- Created 2026-11-30. Engram mirror `odd/amikit-demo/tasks`: pending (tools not loaded this session).
+- Created 2026-11-30. Engram mirror `odd/amikit-demo/tasks`: mirrored via `engram save` CLI (MCP tools registered after this session started)..
 
 ## Next step
-T1.
+Done. Remaining product decisions: real WhatsApp number, SVG logo, confirmed brand blue, real catalog.
 
 ## Commits (branch feat/amikit-demo)
 - T1 80211aa, T2 ea7f958, T3 2744d08, T4 a0c571d, T5 63058e8; scaffold/docs 4f1c27d on main. Intermediate commits may not build alone (shared index exports); HEAD builds.
