@@ -28,6 +28,12 @@
   --n-700: #3b4170;
   --n-900: #15173a;
 
+  /* Warm editorial surfaces and neutrals */
+  --paper-warm: #fbfaf4;
+  --paper-warm-shade: #f4f0e4;
+  --paper-border: #ede7d5;
+  --mist-blue: #e7ebf8;
+
   /* Semantic roles */
   --bg: var(--blue);
   --surface: var(--n-0);
@@ -51,6 +57,21 @@
   --space-9: 6rem;
   --gutter: 1rem; /* 16px side gutters on mobile */
   --container: 72rem;
+
+  /* Breakpoints */
+  --bp-sm: 30rem; /* 480px */
+  --bp-md: 48rem; /* 768px */
+  --bp-lg: 64rem; /* 1024px */
+  --bp-xl: 80rem; /* 1280px */
+
+  /* Z-index scale */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 20;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-modal: 50;
+  --z-toast: 60;
 
   /* Radius: sticker-like */
   --radius-sm: 0.5rem;
