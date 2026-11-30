@@ -19,6 +19,7 @@ Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `
 - [x] T3 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok, selectors verified; commit 74f45ce) Catalog & kit detail redesign: Warm paper surfaces (`#FBFAF4`), differentiated layouts by kit size, clean typography hierarchy. Route: delegated writer.
 - [x] T4 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok; commit f7db6c0) Builder UX: Illustrated SVG `GiftBoxPreview`, `BuilderProgress` step indicator, sticky mobile order bar, polished product selector. Route: delegated writer.
 - [x] T5 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok, 30 WebP images converted; commit 340b9b5) Finishing & polish: WebP images with responsive `<picture>` fallback, reduced motion handling across polaroids/prints, WCAG AA contrast audit. Route: reviewer + documenter.
+- [ ] T6 Order flow redesign: Align `/pedido` and `/pedido/confirmado` with 60/30/10 creative direction (warm paper surface `#FBFAF4`, `WaveDivider` transition, crisp white receipt card, modern form choices, celebratory confirmation layout). Route: delegated writer.
 
 ## Acceptance
 - `npm test` remains 100% green (213/213).
@@ -34,7 +35,7 @@ Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `
 - 2026-11-30: T5 completed (30 WebP photographic assets converted, `<picture>` elements in KitPhoto/ProductCard/gallery, motion preferences respected, contrast verified).
 
 ## Next step
-Feature complete. All 5 stages of visual design evolution verified and committed.
+Execute T6 (Order flow redesign: /pedido and /pedido/confirmado).
 
 ## Commits (branch feat/amikit-demo)
 - T1: 3f6257a (feat(design): system tokens and shared UI components)
