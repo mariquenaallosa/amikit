@@ -14,7 +14,7 @@ Evolve AmiKit's visual design and UX/UI to "The Art of Gifting" — a memorable,
 Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `src/layouts/`, `src/pages/`, `DESIGN.md`. No remote operations.
 
 ## Tasks
-- [ ] T1 System foundations: Tokens for breakpoints, z-index, paper surfaces in `tokens.css`; updated `DESIGN.md`; shared UI components (`Sticker`, `PriceLabel`, `AvailabilityBadge`, `WaveDivider`, `BrandHeader`, `BrandFooter`). Route: delegated writer.
+- [x] T1 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` ok across 15 routes; commit 3f6257a) System foundations: Tokens for breakpoints, z-index, paper surfaces in `tokens.css`; updated `DESIGN.md`; shared UI components (`Sticker`, `PriceLabel`, `AvailabilityBadge`, `WaveDivider`, `BrandHeader`, `BrandFooter`). Route: delegated writer.
 - [ ] T2 Home redesign: Editorial hero ("Menos elegir. Más compartir."), differentiated kit cards, personalization section, lifestyle gallery, wave transitions. Route: delegated writer.
 - [ ] T3 Catalog & kit detail redesign: Warm paper surfaces (`#FBFAF4`), differentiated layouts by kit size, clean typography hierarchy. Route: delegated writer.
 - [ ] T4 Builder UX: Illustrated SVG `GiftBoxPreview`, `BuilderProgress` step indicator, sticky mobile order bar, polished product selector. Route: delegated writer.
@@ -27,6 +27,10 @@ Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `
 
 ## Progress
 - Created 2026-11-30. Engram mirror `odd/design-evolution/tasks`.
+- 2026-11-30: T1 completed (tokens, DESIGN.md, 6 shared UI components, Base layout centralized).
 
 ## Next step
-Execute T1 (System foundations & shared components).
+Execute T2 (Home redesign).
+
+## Commits (branch feat/amikit-demo)
+- T1: 3f6257a (feat(design): system tokens and shared UI components)
