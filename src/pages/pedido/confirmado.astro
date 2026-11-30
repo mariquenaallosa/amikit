@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import WaveDivider from '../../components/ui/WaveDivider.astro';
 import ConfirmationPage from '../../components/order/ConfirmationPage';
 ---
 
@@ -7,11 +8,15 @@ import ConfirmationPage from '../../components/order/ConfirmationPage';
   title="Pedido recibido | AmiKit"
   description="Tu pedido está registrado. Mandanos el mensaje por WhatsApp y lo confirmamos."
 >
-  <ConfirmationPage client:load />
-  <noscript>
-    <p class="container" style="padding-block: 2rem">
-      Para ver tu pedido necesitás activar JavaScript. <a href="/">Volver al inicio</a>.
-    </p>
-  </noscript>
-  <div class="wave-stripe" aria-hidden="true"></div>
+  <div class="order-surface">
+    <WaveDivider fill="var(--paper-warm)" />
+    <ConfirmationPage client:load />
+    <noscript>
+      <div class="container" style="padding-block: 2rem">
+        <p>
+          Para ver tu pedido necesitás activar JavaScript. <a href="/">Volver al inicio</a>.
+        </p>
+      </div>
+    </noscript>
+  </div>
 </Base>

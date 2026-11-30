@@ -10,7 +10,7 @@ interface Props {
   headingId?: string;
 }
 
-/** The yellow box: what the customer is ordering and what it costs. Shared by /pedido and the confirmation. */
+/** Clean white card: what the customer is ordering and what it costs. Shared by /pedido and the confirmation. */
 export function OrderSummary({ model, actions, headingId = 'resumen-titulo' }: Props) {
   const isKit = model.kind === 'kit';
   const hasExamples = model.lines.some((line) => line.example);
@@ -18,11 +18,15 @@ export function OrderSummary({ model, actions, headingId = 'resumen-titulo' }: P
   return (
     <section className="receipt" aria-labelledby={headingId}>
       <div className="receipt-head">
-        <GiftIcon />
-        <h2 id={headingId}>{model.title}</h2>
-        <span className="receipt-kind" data-kind={model.kind}>
-          {isKit ? 'Kit armado por AmiKit' : 'Kit a tu medida'}
-        </span>
+        <div className="receipt-icon" aria-hidden="true">
+          <GiftIcon />
+        </div>
+        <div className="receipt-head-info">
+          <span className="receipt-kind" data-kind={model.kind}>
+            {isKit ? 'Kit armado por AmiKit' : 'Kit a tu medida'}
+          </span>
+          <h2 id={headingId} className="receipt-title">{model.title}</h2>
+        </div>
       </div>
       <p className="receipt-price-note">
         {isKit
@@ -57,13 +61,16 @@ export function OrderSummary({ model, actions, headingId = 'resumen-titulo' }: P
         </p>
       )}
 
-      <p className="receipt-total">
-        <span>Total</span>
-        <span className="receipt-total-amount num">{formatARS(model.total)}</span>
-      </p>
-      <p className="receipt-fine">
-        El envío no está incluido: se coordina con vos por WhatsApp. Entregamos solo en Posadas.
-      </p>
+      <div className="receipt-total-section">
+        <div className="receipt-total">
+          <span className="receipt-total-label">Total</span>
+          <span className="receipt-total-amount num">{formatARS(model.total)}</span>
+        </div>
+        <p className="receipt-shipping-notice">
+          <span className="receipt-shipping-badge">Posadas</span>
+          <span>El envío no está incluido: se coordina con vos por WhatsApp. Entregamos solo en Posadas.</span>
+        </p>
+      </div>
 
       {actions && <div className="receipt-actions">{actions}</div>}
     </section>

@@ -66,7 +66,10 @@ export default function ConfirmationPage() {
   if (view.state === 'loading') {
     return (
       <div className="order container">
-        <h1>Tu pedido</h1>
+        <header className="order-header">
+          <span className="order-eyebrow">Estado del pedido</span>
+          <h1 className="order-title">Tu pedido</h1>
+        </header>
         <p className="order-loading" role="status">
           Buscando tu pedido…
         </p>
@@ -80,18 +83,21 @@ export default function ConfirmationPage() {
       : 'Hola AmiKit! Quiero consultar por un pedido.';
     return (
       <div className="order container">
-        <h1>No encontramos ese pedido</h1>
+        <header className="order-header">
+          <span className="order-eyebrow">Consulta de pedido</span>
+          <h1 className="order-title">No encontramos ese pedido</h1>
+        </header>
         <div className="order-state">
           <p>
             {view.code
               ? `No hay un pedido con el código ${view.code} en este dispositivo. Revisá que esté bien escrito.`
               : 'Falta el código del pedido en el link.'}{' '}
-            Si lo hiciste desde otro celular o computadora, escribinos por WhatsApp con tu código y lo vemos.
+            Si lo hiciste desde otro celular o computadora, escribinos por WhatsApp con tu código y lo vemos enseguida.
           </p>
           <div className="order-state-actions">
             <a className="btn btn-primary" href={whatsappUrl(WHATSAPP_PHONE, help)} rel="noopener">
               <ChatIcon />
-              Escribinos por WhatsApp
+              <span>Escribinos por WhatsApp</span>
             </a>
             <a className="btn btn-outline" href="/">
               Ir al inicio
@@ -107,65 +113,78 @@ export default function ConfirmationPage() {
 
   return (
     <div className="order container">
-      <h1>Tu pedido está listo para mandar</h1>
+      <header className="order-header confirm-header">
+        <span className="order-eyebrow confirm-celebration">🎉 ¡Pedido registrado!</span>
+        <h1 className="order-title">Tu pedido está listo para confirmar</h1>
+        <p className="order-lead">
+          Falta el último paso: mandanos el mensaje por WhatsApp para confirmarlo y coordinar la entrega.
+        </p>
+      </header>
 
       <div className="confirm-layout">
         <div className="confirm-main">
-          <p className="confirm-code-label" id="codigo-label">
-            Tu código de pedido
-          </p>
-          <p className="confirm-code num" aria-labelledby="codigo-label">
-            {order.code}
-          </p>
+          <div className="confirm-code-card">
+            <p className="confirm-code-label" id="codigo-label">
+              Tu código de pedido
+            </p>
+            <p className="confirm-code num" aria-labelledby="codigo-label">
+              {order.code}
+            </p>
+          </div>
 
           <div className="confirm-handoff">
-            <p>
+            <p className="confirm-handoff-text">
               Falta un paso: mandanos el mensaje por WhatsApp. Ya está escrito, con tu pedido y tu código.
             </p>
             <a className="btn btn-primary confirm-wa" href={waHref} rel="noopener">
               <ChatIcon />
-              Abrir WhatsApp
+              <span>Abrir WhatsApp para confirmar</span>
             </a>
             <p className="confirm-wa-note" role="status" aria-live="polite">
               {status || 'Se abre solo en un momento. Si no pasa, tocá el botón.'}
             </p>
           </div>
 
-          <h2 className="confirm-next-title">Qué pasa ahora</h2>
-          <ol className="confirm-next">
-            <li>Mandás el mensaje por WhatsApp. Sin ese mensaje no sabemos que querés el kit.</li>
-            <li>
-              Nuestro equipo valida tu pedido y te confirma por WhatsApp
-              {order.fulfillment === 'delivery' ? ', junto con el costo del envío' : ''}.
-            </li>
-            <li>Cuando lo confirmamos, apartamos los productos para tu kit y lo preparamos.</li>
-          </ol>
-          <p className="confirm-pending">
-            Hasta que lo confirmemos, tu pedido queda pendiente y los productos todavía no están reservados.
-          </p>
+          <div className="confirm-card confirm-steps-card">
+            <h2 className="confirm-next-title">Qué pasa ahora</h2>
+            <ol className="confirm-next">
+              <li>Mandás el mensaje por WhatsApp. Sin ese mensaje no sabemos que querés el kit.</li>
+              <li>
+                Nuestro equipo valida tu pedido y te confirma por WhatsApp
+                {order.fulfillment === 'delivery' ? ', junto con el costo del envío' : ''}.
+              </li>
+              <li>Cuando lo confirmamos, apartamos los productos para tu kit y lo preparamos.</li>
+            </ol>
+            <p className="confirm-pending">
+              Hasta que lo confirmemos, tu pedido queda pendiente y los productos todavía no están reservados.
+            </p>
+          </div>
 
-          <dl className="confirm-data">
-            <div>
-              <dt>Nombre</dt>
-              <dd>{order.customerName}</dd>
-            </div>
-            <div>
-              <dt>Entrega</dt>
-              <dd>
-                {order.fulfillment === 'delivery' ? `Envío a ${order.address ?? ''} (a coordinar)` : 'Retiro en Posadas'}
-              </dd>
-            </div>
-            <div>
-              <dt>Pago</dt>
-              <dd>{PAYMENT_LABEL[order.paymentMethod]}</dd>
-            </div>
-            {order.dedication && (
+          <div className="confirm-card confirm-data-card">
+            <h2 className="confirm-data-title">Datos del pedido</h2>
+            <dl className="confirm-data">
               <div>
-                <dt>Dedicatoria</dt>
-                <dd className="confirm-dedication">{order.dedication}</dd>
+                <dt>Nombre</dt>
+                <dd>{order.customerName}</dd>
               </div>
-            )}
-          </dl>
+              <div>
+                <dt>Entrega</dt>
+                <dd>
+                  {order.fulfillment === 'delivery' ? `Envío a ${order.address ?? ''} (a coordinar)` : 'Retiro en Posadas'}
+                </dd>
+              </div>
+              <div>
+                <dt>Pago</dt>
+                <dd>{PAYMENT_LABEL[order.paymentMethod]}</dd>
+              </div>
+              {order.dedication && (
+                <div>
+                  <dt>Dedicatoria</dt>
+                  <dd className="confirm-dedication">{order.dedication}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
 
           <p className="confirm-home">
             <a className="btn btn-outline" href="/">

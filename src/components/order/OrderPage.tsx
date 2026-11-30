@@ -229,12 +229,18 @@ export default function OrderPage() {
     }
   };
 
-  const heading = <h1>Tu pedido</h1>;
+  const renderHeader = (subtitle?: string) => (
+    <header className="order-header">
+      <span className="order-eyebrow">Paso final</span>
+      <h1 className="order-title">Tu pedido</h1>
+      {subtitle && <p className="order-lead">{subtitle}</p>}
+    </header>
+  );
 
   if (view.state === 'loading') {
     return (
       <div className="order container">
-        {heading}
+        {renderHeader('Cargando los datos de tu pedido…')}
         <p className="order-loading" role="status">
           Cargando tu pedido…
         </p>
@@ -259,7 +265,7 @@ export default function OrderPage() {
     }[view.state];
     return (
       <div className="order container">
-        {heading}
+        {renderHeader()}
         <Notice>
           <h2>{copy.title}</h2>
           <p>{copy.text}</p>
@@ -293,12 +299,11 @@ export default function OrderPage() {
 
   return (
     <div className="order container">
-      {heading}
-      <p className="order-lead">
-        {view.state === 'blocked'
+      {renderHeader(
+        view.state === 'blocked'
           ? 'Revisá tu kit antes de seguir.'
-          : 'Completá tus datos y te armamos el mensaje de WhatsApp para mandarnos el pedido.'}
-      </p>
+          : 'Revisá tu kit, completá tus datos y mandanos el pedido por WhatsApp.',
+      )}
 
       <div className="order-layout">
         <div className="order-side">
@@ -332,7 +337,14 @@ export default function OrderPage() {
           </Notice>
         ) : (
           <form className="order-form" onSubmit={onSubmit} noValidate aria-describedby="form-status">
-            <div id="form-status" className="form-status" role="status" aria-live="polite" aria-atomic="true">
+            <div
+              id="form-status"
+              className="form-status"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              data-error={errorCount > 0 ? 'true' : undefined}
+            >
               {errorCount > 0
                 ? `Revisá ${errorCount === 1 ? 'el dato marcado' : `los ${errorCount} datos marcados`} para poder enviar tu pedido.`
                 : status}
@@ -491,7 +503,7 @@ export default function OrderPage() {
               </p>
               <button type="submit" className="btn btn-primary submit-btn" disabled={submitting}>
                 <ChatIcon />
-                {submitting ? 'Guardando tu pedido…' : 'Enviar pedido por WhatsApp'}
+                <span>{submitting ? 'Guardando tu pedido…' : 'Enviar pedido por WhatsApp'}</span>
               </button>
               <p className="submit-note">
                 Guardamos tu pedido y se abre WhatsApp con el mensaje listo para mandar. Queda pendiente hasta que lo
