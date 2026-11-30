@@ -1,0 +1,189 @@
+---
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/800.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/caveat/700.css';
+import '../styles/global.css';
+import InstagramIcon from '../components/InstagramIcon.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'AmiKit | Kits listos para regalar',
+  description = 'Kits de skincare, belleza y cuidado personal listos para regalar, en Posadas, Misiones. Elegí uno armado o armá el tuyo.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f3fbf" />
+    <meta name="description" content={description} />
+    {/* favicon.svg is authored vector (AmiKit "A" on electric blue), no external provenance */}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="wordmark" href="/" aria-label="AmiKit, inicio">
+          <!-- TODO-real-SVG: placeholder wordmark in a script face. Replace with the AmiKit Script Custom SVG logo when the client sends it. -->
+          <span data-todo="real-svg-logo">AmiKit</span>
+        </a>
+        <nav aria-label="Principal">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="/kits">Kits</a></li>
+            <li><a class="btn btn-primary nav-cta" href="/armar">Armá tu kit</a></li>
+            <li>
+              <a
+                class="nav-icon"
+                href="https://www.instagram.com/amikitmisiones/"
+                rel="noopener"
+                aria-label="AmiKit en Instagram, @amikitmisiones"
+              >
+                <InstagramIcon />
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wave-stripe" aria-hidden="true"></div>
+      <div class="container footer-inner">
+        <p class="footer-brand">AmiKit</p>
+        <p>Kits listos para regalar en Posadas, Misiones.</p>
+        <p>Entregamos solo en Posadas, y el envío se coordina con vos por WhatsApp.</p>
+        <p>Pagás por transferencia o en efectivo.</p>
+        <nav aria-label="Pie de página">
+          <ul class="footer-links">
+            <li><a href="/kits">Kits armados</a></li>
+            <li><a href="/armar">Armá tu kit</a></li>
+            <li>
+              <a href="https://www.instagram.com/amikitmisiones/" rel="noopener">@amikitmisiones en Instagram</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/kit-availability';
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background: var(--blue);
+    border-bottom: 1px solid rgb(244 246 253 / 0.18);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    min-height: 4rem;
+    padding-block: var(--space-2);
+  }
+
+  .wordmark {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 2.25rem;
+    line-height: 1;
+    color: var(--lime);
+    text-decoration: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--text-on-blue);
+    border-radius: var(--radius-pill);
+  }
+  .nav-icon:hover {
+    color: var(--lime);
+  }
+
+  .nav-cta {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer {
+    background: var(--ink-deep);
+    color: var(--text-on-blue-soft);
+  }
+
+  .site-footer .wave-stripe {
+    margin-top: -1px;
+    background-color: var(--blue);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-6) var(--space-7);
+    font-size: var(--text-sm);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--lime);
+    font-weight: 700;
+  }
+
+  .footer-brand {
+    font-family: var(--font-script);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--lime);
+  }
+</style>

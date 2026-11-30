@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import KitEntry from '../../components/KitEntry.astro';
+import { seed } from '../../data/seed';
+import { formatARS, groupKitsBySize, startingPriceBySize } from '../../domain';
+
+const groups = groupKitsBySize(seed.kits, { activeOnly: true });
+const startingPrices = new Map(startingPriceBySize(seed.kits, { activeOnly: true }).map((s) => [s.size, s.price]));
+let index = 0;
+---
+
+<Base
+  title="Kits armados | AmiKit"
+  description="Kits de skincare y cuidado personal listos para regalar, en tres tamaños: Mini, Medio y Premium. Entrega en Posadas."
+>
+  <div class="container page">
+    <header class="page-head">
+      <h1>Kits armados</h1>
+      <p>
+        Elegí un tamaño y pedilo tal cual, o usalo como base para armar el tuyo. Cada kit muestra qué lleva y
+        si hay stock hoy.
+      </p>
+      <nav aria-label="Tamaños" class="size-jump">
+        {groups.map((g) => <a href={`#${g.size.toLowerCase()}`}>{g.size}</a>)}
+      </nav>
+    </header>
+
+    {
+      groups.map((group) => (
+        <section class="size-group" id={group.size.toLowerCase()} aria-labelledby={`h-${group.size.toLowerCase()}`}>
+          <div class="size-head">
+            <h2 id={`h-${group.size.toLowerCase()}`}>{group.size}</h2>
+            <p class="size-price">desde {formatARS(startingPrices.get(group.size) ?? 0)}</p>
+          </div>
+          <div class="size-list">
+            {group.kits.map((kit) => <KitEntry kit={kit} index={index++} />)}
+          </div>
+        </section>
+      ))
+    }
+
+    <p class="footnote">
+      Las fotos son de armados anteriores: lo que vale es la lista de cada kit. Los productos que ves son
+      ejemplos y el contenido final lo confirmamos por WhatsApp. Precios en pesos argentinos.
+    </p>
+  </div>
+  <div class="wave-stripe" aria-hidden="true"></div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-6) var(--space-8);
+  }
+  .page-head {
+    display: grid;
+    gap: var(--space-3);
+  }
+  h1 {
+    font-size: var(--text-2xl);
+  }
+  .size-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+  .size-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: var(--space-4);
+    border: 2px solid var(--text-on-blue);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .size-jump a:hover {
+    background: rgb(244 246 253 / 0.14);
+  }
+  .size-group {
+    margin-top: var(--space-8);
+    scroll-margin-top: var(--space-4);
+  }
+  .size-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-5);
+  }
+  .size-price {
+    color: var(--lime);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-lg);
+  }
+  .size-list {
+    display: grid;
+    gap: var(--space-6);
+  }
+  .footnote {
+    margin-top: var(--space-8);
+    color: var(--text-on-blue-soft);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 64rem) {
+    .size-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

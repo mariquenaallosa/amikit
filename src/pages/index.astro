@@ -1,0 +1,426 @@
+---
+import Base from '../layouts/Base.astro';
+import KitPhoto from '../components/KitPhoto.astro';
+import { seed } from '../data/seed';
+import { formatARS, startingPriceBySize, kitRecipe } from '../domain';
+
+const sizes = startingPriceBySize(seed.kits, { activeOnly: true }).map((entry) => {
+  const kit = seed.kits.find((k) => k.active && k.size === entry.size);
+  const products = kit ? kitRecipe(kit.id, seed.kitItems, seed.products).length : 0;
+  return { ...entry, products };
+});
+const cheapest = Math.min(...seed.kits.filter((k) => k.active).map((k) => k.price));
+
+const strip = [
+  { src: '/img/kit-tray-mixed-contents.jpg', alt: 'Bandeja con productos de cuidado personal listos para armar un kit' },
+  { src: '/img/kit-box-pink-wipes-open.jpg', alt: 'Caja abierta con toallitas rosas y máscara facial' },
+  { src: '/img/kit-box-masks-mouthwash-sunflowers.jpg', alt: 'Caja con máscaras faciales y enjuague bucal sobre un mantel de girasoles' },
+  { src: '/img/kit-kiwi-mask-honey-balm.jpg', alt: 'Máscara de kiwi, crema de manos y bálsamo de miel' },
+  { src: '/img/kit-box-repellent-soap-sunscreen.jpg', alt: 'Caja con repelente, jabón y protector solar sobre viruta' },
+];
+
+const steps = [
+  { title: 'Elegís o armás', text: 'Tomá un kit armado o creá el tuyo, producto por producto, con el total a la vista.' },
+  { title: 'Te escribimos por WhatsApp', text: 'Mandás tu pedido y te contactamos para coordinar los detalles.' },
+  { title: 'Lo confirmamos y lo entregamos', text: 'Confirmamos el stock, armamos la caja y la entregamos en Posadas.' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>Kits listos para regalar</h1>
+        <p class="lead">Cajas con productos de cuidado personal, en tres tamaños. Elegí una armada o armá la tuya.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/armar">Armá tu kit</a>
+          <a class="btn btn-outline" href="/kits">Ver kits armados</a>
+        </div>
+      </div>
+      <div class="table" aria-hidden="false">
+        <div class="hero-photo">
+          <KitPhoto
+            src="/img/kit-box-vitamin-c-orange-honey-balm.jpg"
+            alt="Caja AmiKit abierta con productos de vitamina C y naranja sobre viruta"
+            caption="Así llega tu AmiKit"
+            tilt={-3}
+            eager
+            sizes="(min-width: 64rem) 26rem, 70vw"
+          />
+          <p class="sticker"><span>desde</span> {formatARS(cheapest)}</p>
+        </div>
+      </div>
+    </div>
+    <div class="wave-stripe" aria-hidden="true"></div>
+  </section>
+
+  <section class="sizes container" aria-labelledby="tamanos">
+    <h2 id="tamanos">Tres tamaños</h2>
+    <ul class="price-board">
+      {
+        sizes.map((s) => (
+          <li>
+            <a href={`/kits#${s.size.toLowerCase()}`}>
+              <span class="size-name">{s.size}</span>
+              <span class="size-info">desde {s.products} productos</span>
+              <span class="size-price">{formatARS(s.price)}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="fine">Precios en pesos argentinos. Los confirmamos por WhatsApp al armar tu pedido.</p>
+  </section>
+
+  <section class="how" aria-labelledby="como">
+    <div class="container">
+      <h2 id="como">Cómo funciona</h2>
+      <ol class="steps">
+        {
+          steps.map((step, i) => (
+            <li>
+              <span class="step-num" aria-hidden="true">{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="facts container" aria-labelledby="entrega">
+    <h2 id="entrega">Entrega y pago</h2>
+    <ul>
+      <li><strong>Envío solo en Posadas.</strong> Lo coordinamos con vos por WhatsApp.</li>
+      <li><strong>Pagás por transferencia o en efectivo.</strong></li>
+      <li><strong>Los productos son ejemplos.</strong> El contenido final de cada caja lo confirmamos por WhatsApp.</li>
+    </ul>
+  </section>
+
+  <section class="film" aria-label="Fotos de armados anteriores">
+    <ul class="strip">
+      {
+        strip.map((photo, i) => (
+          <li>
+            <img src={photo.src} alt={photo.alt} width="960" height="1280" loading="eager" decoding="async" style={`--tilt: ${i % 2 ? 0.8 : -0.8}deg`} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="container fine">
+      Armados anteriores. Más en <a href="https://www.instagram.com/amikitmisiones/" rel="noopener">@amikitmisiones</a>.
+    </p>
+  </section>
+
+  <section class="closing" aria-labelledby="cierre">
+    <div class="container closing-inner">
+      <h2 id="cierre">Armemos tu regalo</h2>
+      <div class="closing-actions">
+        <a class="btn btn-ink" href="/armar">Armá tu kit</a>
+        <a class="btn btn-ink-outline" href="/kits">Ver kits armados</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-inner {
+    display: grid;
+    gap: var(--space-4);
+    padding-block: var(--space-4) var(--space-4);
+  }
+  .hero-copy {
+    display: grid;
+    gap: var(--space-4);
+    align-content: center;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 1.6rem + 4.4vw, 4.75rem);
+  }
+  .lead {
+    font-size: var(--text-lg);
+    color: var(--text-on-blue-soft);
+  }
+  .hero-actions {
+    display: grid;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+  .table {
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: linear-gradient(118deg, var(--table-red) 0 52%, var(--blue-600) 52%);
+    border-radius: var(--radius-lg);
+  }
+  .hero-photo {
+    position: relative;
+    width: min(50vw, 13rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo {
+      animation: drop 900ms var(--ease-out) both;
+    }
+    @keyframes drop {
+      from {
+        opacity: 0.4;
+        transform: translateY(-1.5rem) rotate(4deg);
+      }
+    }
+  }
+  .sticker {
+    position: absolute;
+    right: -1.25rem;
+    bottom: 2.75rem;
+    display: grid;
+    place-items: center;
+    width: 5.25rem;
+    height: 5.25rem;
+    padding: 0;
+    background: var(--lime);
+    color: var(--ink-deep);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-sm);
+    line-height: 1.05;
+    text-align: center;
+    transform: rotate(10deg);
+    box-shadow: var(--shadow-md);
+  }
+  .sticker span {
+    font-size: var(--text-xs);
+    display: block;
+  }
+
+  .sizes {
+    padding-block: var(--space-8) var(--space-6);
+  }
+  .price-board {
+    margin: var(--space-5) 0 0;
+    padding: var(--space-2) var(--space-4);
+    list-style: none;
+    background: var(--box-yellow);
+    color: var(--ink-deep);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .price-board li + li {
+    border-top: 2px dashed rgb(27 26 58 / 0.35);
+  }
+  .price-board a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0 var(--space-4);
+    min-height: 4.5rem;
+    padding-block: var(--space-3);
+    text-decoration: none;
+  }
+  .price-board a:hover .size-name {
+    text-decoration: underline;
+  }
+  .price-board a:focus-visible {
+    outline-color: var(--ink-deep);
+  }
+  .size-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-2xl);
+    line-height: 1;
+  }
+  .size-info {
+    grid-column: 1;
+    font-size: var(--text-sm);
+  }
+  .size-price {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: var(--space-1) var(--space-4);
+    background: var(--ink-deep);
+    color: var(--lime);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-xl);
+    font-variant-numeric: tabular-nums;
+  }
+  .fine {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-on-blue-soft);
+  }
+
+  .how {
+    margin-top: var(--space-6);
+    padding-block: var(--space-8);
+    background: var(--n-50);
+    color: var(--text);
+  }
+  .steps {
+    display: grid;
+    gap: var(--space-6);
+    margin: var(--space-6) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+  }
+  .step-num {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: var(--blue);
+    color: var(--lime);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-xl);
+  }
+  .steps h3 {
+    font-size: var(--text-lg);
+    align-self: end;
+  }
+  .steps p {
+    color: var(--text-soft);
+  }
+
+  .facts {
+    padding-block: var(--space-8) var(--space-6);
+  }
+  .facts ul {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    padding: var(--space-4);
+    border: 2px solid var(--text-on-blue-soft);
+    border-radius: var(--radius-md);
+  }
+  .facts strong {
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: var(--text-lg);
+    color: var(--lime);
+  }
+
+  .film {
+    margin-top: var(--space-6);
+  }
+  .strip {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 1.75rem var(--gutter);
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    /* Film stock: dark base with sprocket holes along both edges. */
+    background-color: var(--ink-deep);
+    background-image:
+      radial-gradient(circle at 6px 50%, var(--blue) 0 3px, transparent 3.5px),
+      radial-gradient(circle at 6px 50%, var(--blue) 0 3px, transparent 3.5px);
+    background-size: 20px 12px, 20px 12px;
+    background-position: 0 0.4rem, 0 calc(100% - 0.4rem);
+    background-repeat: repeat-x;
+  }
+  .strip li {
+    flex: 0 0 min(62vw, 14rem);
+    scroll-snap-align: start;
+  }
+  .strip img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 0.25rem;
+    filter: contrast(1.08) saturate(1.1) sepia(0.1);
+    transform: rotate(var(--tilt));
+  }
+  .film .fine {
+    padding-block: var(--space-4) 0;
+  }
+
+  .closing {
+    margin-top: var(--space-8);
+    padding-block: var(--space-8);
+    background: var(--lime);
+    color: var(--ink-deep);
+  }
+  .closing-inner {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .closing-actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .btn-ink {
+    background: var(--ink-deep);
+    color: var(--lime);
+  }
+  .btn-ink:hover {
+    background: var(--ink);
+  }
+  .btn-ink-outline {
+    border-color: var(--ink-deep);
+    color: var(--ink-deep);
+  }
+  .btn-ink-outline:hover {
+    background: rgb(27 26 58 / 0.1);
+  }
+  .closing :global(:focus-visible) {
+    outline-color: var(--ink-deep);
+  }
+
+  @media (min-width: 48rem) {
+    .hero-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-7);
+      padding-block: var(--space-7);
+      align-items: stretch;
+    }
+    .hero-actions {
+      grid-auto-flow: column;
+      justify-content: start;
+    }
+    .table {
+      padding-block: var(--space-6);
+    }
+    .hero-photo {
+      width: min(100%, 22rem);
+    }
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-7);
+    }
+    .facts ul {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .strip {
+      overflow-x: visible;
+      justify-content: center;
+    }
+    .strip li {
+      flex: 1 1 0;
+      max-width: 14rem;
+    }
+    .closing-inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+    .closing-actions {
+      grid-auto-flow: column;
+    }
+  }
+</style>

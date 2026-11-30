@@ -1,0 +1,245 @@
+---
+import Base from '../../layouts/Base.astro';
+import KitPhoto from '../../components/KitPhoto.astro';
+import { seed } from '../../data/seed';
+import { availabilityLabel, formatARS, kitAvailability, kitPhoto, kitRecipe } from '../../domain';
+
+export function getStaticPaths() {
+  return seed.kits
+    .filter((kit) => kit.active)
+    .map((kit) => ({ params: { id: kit.id }, props: { kit } }));
+}
+
+const { kit } = Astro.props;
+const { available } = kitAvailability(kit, seed.kitItems, seed.products);
+const recipe = kitRecipe(kit.id, seed.kitItems, seed.products);
+const hasExamples = recipe.some((line) => seed.products.find((p) => p.id === line.productId)?.example);
+---
+
+<Base
+  title={`${kit.name} | Kits AmiKit`}
+  description={`Kit ${kit.name} (${kit.size}) de AmiKit: ${recipe.map((l) => l.name).join(', ')}. ${formatARS(kit.price)}. Entrega en Posadas.`}
+>
+  <div class="container page" data-kit-id={kit.id} data-available={String(available)}>
+    <a class="back" href="/kits">&larr; Todos los kits</a>
+
+    <div class="layout">
+      <div class="table">
+        <div class="photo">
+          <KitPhoto
+            src={kitPhoto(kit)}
+            alt={`Kit ${kit.name}`}
+            caption={kit.size}
+            tilt={-2}
+            eager
+            sizes="(min-width: 48rem) 26rem, 80vw"
+          />
+          <span class="sold-out-sticker" aria-hidden="true">Sin stock</span>
+        </div>
+      </div>
+
+      <div class="info">
+        <h1 data-kit-name>{kit.name}</h1>
+        <p class="meta">
+          <span class="price-label" data-kit-price>{formatARS(kit.price)}</span>
+          <span class="badge" data-kit-badge>{availabilityLabel(available)}</span>
+          {kit.season && <span class="season">{kit.season}</span>}
+        </p>
+        {kit.description && <p>{kit.description}</p>}
+
+        <section class="recipe-box" aria-labelledby="receta">
+          <h2 id="receta">Qué lleva</h2>
+          <ul data-kit-recipe>
+            {
+              recipe.map((line) => (
+                <li>
+                  <span class="qty num">{line.quantity}</span>
+                  <span>{line.name}</span>
+                </li>
+              ))
+            }
+          </ul>
+          {hasExamples && <p class="example-note">Productos de ejemplo: el contenido final lo confirmamos por WhatsApp.</p>}
+        </section>
+
+        <p class="soldout-note" data-soldout-note>
+          Este kit no tiene stock por ahora. Podés armar uno parecido con lo que sí hay.
+        </p>
+
+        <div class="actions">
+          <a
+            class="btn btn-primary"
+            href={`/pedido?kit=${kit.id}`}
+            data-needs-stock
+            aria-disabled={available ? undefined : 'true'}
+            tabindex={available ? undefined : -1}>Pedir este kit</a
+          >
+          <a class="btn btn-outline" href={`/armar?base=${kit.id}`}>Usar como base para armar el mío</a>
+        </div>
+        <p class="base-note">
+          Si lo usás como base, el precio se recalcula como la suma de los productos que elijas.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="wave-stripe" aria-hidden="true"></div>
+</Base>
+
+<style>
+  .page {
+    padding-block: var(--space-4) var(--space-8);
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 700;
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-3);
+  }
+  .table {
+    display: grid;
+    place-items: center;
+    padding: var(--space-6) var(--space-4);
+    background: linear-gradient(118deg, var(--table-red) 0 52%, var(--blue-600) 52%);
+    border-radius: var(--radius-lg);
+  }
+  .photo {
+    position: relative;
+    width: min(78%, 24rem);
+  }
+  .sold-out-sticker {
+    display: none;
+    position: absolute;
+    right: -0.75rem;
+    top: 1.5rem;
+    padding: var(--space-2) var(--space-4);
+    background: var(--danger);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    border-radius: var(--radius-sm);
+    transform: rotate(8deg);
+    box-shadow: var(--shadow-md);
+  }
+  [data-available='false'] .sold-out-sticker {
+    display: block;
+  }
+  [data-available='false'] .photo :global(img) {
+    filter: grayscale(0.85) contrast(0.95);
+  }
+  .info {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+  .season {
+    padding: 0 var(--space-3);
+    background: var(--table-red);
+    color: #fff;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-sm);
+  }
+  h1 {
+    font-size: var(--text-2xl);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .price-label {
+    font-size: var(--text-xl);
+  }
+  .badge {
+    font-weight: 700;
+  }
+  .badge::before {
+    content: '';
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    margin-right: var(--space-2);
+    border-radius: 50%;
+    background: var(--lime);
+  }
+  [data-available='false'] .badge::before {
+    background: var(--table-red);
+  }
+  .recipe-box {
+    padding: var(--space-5);
+    background: var(--box-yellow);
+    color: var(--ink-deep);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .recipe-box h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+  .recipe-box ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-2);
+  }
+  /* :global because kit-availability.ts rebuilds the list at runtime without Astro's scope attrs */
+  .recipe-box :global(li) {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding-bottom: var(--space-2);
+    border-bottom: 1px dashed rgb(27 26 58 / 0.35);
+  }
+  .recipe-box :global(.qty) {
+    min-width: 1.5rem;
+    font-weight: 800;
+  }
+  .recipe-box :global(.qty)::after {
+    content: '×';
+    margin-left: 0.125rem;
+  }
+  .example-note {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+  }
+  .recipe-box :global(:focus-visible) {
+    outline-color: var(--ink-deep);
+  }
+  .soldout-note {
+    display: none;
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--table-red);
+    border-radius: var(--radius-md);
+    font-weight: 700;
+  }
+  [data-available='false'] .soldout-note {
+    display: block;
+  }
+  .actions {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .base-note {
+    font-size: var(--text-sm);
+    color: var(--text-on-blue-soft);
+  }
+
+  @media (min-width: 48rem) {
+    .layout {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-7);
+      align-items: start;
+    }
+    .table {
+      position: sticky;
+      top: var(--space-4);
+      padding-block: var(--space-7);
+    }
+  }
+</style>
