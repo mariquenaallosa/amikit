@@ -16,7 +16,7 @@ Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `
 ## Tasks
 - [x] T1 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` ok across 15 routes; commit 3f6257a) System foundations: Tokens for breakpoints, z-index, paper surfaces in `tokens.css`; updated `DESIGN.md`; shared UI components (`Sticker`, `PriceLabel`, `AvailabilityBadge`, `WaveDivider`, `BrandHeader`, `BrandFooter`). Route: delegated writer.
 - [x] T2 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok; commit a203a35) Home redesign: Editorial hero ("Menos elegir. Más compartir."), differentiated kit cards, personalization section, lifestyle gallery, wave transitions. Route: delegated writer.
-- [ ] T3 Catalog & kit detail redesign: Warm paper surfaces (`#FBFAF4`), differentiated layouts by kit size, clean typography hierarchy. Route: delegated writer.
+- [x] T3 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok, selectors verified; commit 74f45ce) Catalog & kit detail redesign: Warm paper surfaces (`#FBFAF4`), differentiated layouts by kit size, clean typography hierarchy. Route: delegated writer.
 - [ ] T4 Builder UX: Illustrated SVG `GiftBoxPreview`, `BuilderProgress` step indicator, sticky mobile order bar, polished product selector. Route: delegated writer.
 - [ ] T5 Finishing & polish: WebP images with responsive `srcset`, reduced motion handling, WCAG AA contrast audit, final cross-viewport review. Route: reviewer + documenter.
 
@@ -29,10 +29,12 @@ Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `
 - Created 2026-11-30. Engram mirror `odd/design-evolution/tasks`.
 - 2026-11-30: T1 completed (tokens, DESIGN.md, 6 shared UI components, Base layout centralized).
 - 2026-11-30: T2 completed (Home page redesign: editorial hero, warm paper kit cards, builder spotlight, scrapbook polaroid gallery).
+- 2026-11-30: T3 completed (Catalog & kit detail redesign: warm paper surfaces, size jump pills, differentiated kit cards, 2-column detail page, stock script selectors preserved).
 
 ## Next step
-Execute T3 (Catalog & kit detail redesign).
+Execute T4 (Builder UX: Illustrated SVG GiftBoxPreview, BuilderProgress step indicator, sticky mobile order bar).
 
 ## Commits (branch feat/amikit-demo)
 - T1: 3f6257a (feat(design): system tokens and shared UI components)
 - T2: a203a35 (feat(home): redesign home page with 60/30/10 creative direction)
+- T3: 74f45ce (feat(kits): redesign catalog and kit detail on warm paper surface)
