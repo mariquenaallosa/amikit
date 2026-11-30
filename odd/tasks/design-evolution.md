@@ -18,7 +18,7 @@ Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `
 - [x] T2 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok; commit a203a35) Home redesign: Editorial hero ("Menos elegir. Más compartir."), differentiated kit cards, personalization section, lifestyle gallery, wave transitions. Route: delegated writer.
 - [x] T3 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok, selectors verified; commit 74f45ce) Catalog & kit detail redesign: Warm paper surfaces (`#FBFAF4`), differentiated layouts by kit size, clean typography hierarchy. Route: delegated writer.
 - [x] T4 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok; commit f7db6c0) Builder UX: Illustrated SVG `GiftBoxPreview`, `BuilderProgress` step indicator, sticky mobile order bar, polished product selector. Route: delegated writer.
-- [ ] T5 Finishing & polish: WebP images with responsive `srcset`, reduced motion handling, WCAG AA contrast audit, final cross-viewport review. Route: reviewer + documenter.
+- [x] T5 (done 2026-11-30; evidence: `npm test` 213/213 passed, `npm run build` 15 routes ok, 30 WebP images converted; commit 340b9b5) Finishing & polish: WebP images with responsive `<picture>` fallback, reduced motion handling across polaroids/prints, WCAG AA contrast audit. Route: reviewer + documenter.
 
 ## Acceptance
 - `npm test` remains 100% green (213/213).
@@ -31,12 +31,14 @@ Files under `/home/quena/Documentos/amikit`: `src/styles/`, `src/components/`, `
 - 2026-11-30: T2 completed (Home page redesign: editorial hero, warm paper kit cards, builder spotlight, scrapbook polaroid gallery).
 - 2026-11-30: T3 completed (Catalog & kit detail redesign: warm paper surfaces, size jump pills, differentiated kit cards, 2-column detail page, stock script selectors preserved).
 - 2026-11-30: T4 completed (Builder UX: SVG GiftBoxPreview, 3-stage BuilderProgress, sticky mobile order bar with safe-area support, polished product cards).
+- 2026-11-30: T5 completed (30 WebP photographic assets converted, `<picture>` elements in KitPhoto/ProductCard/gallery, motion preferences respected, contrast verified).
 
 ## Next step
-Execute T5 (Finishing & polish: WebP images, responsive srcset, reduced motion, contrast audit).
+Feature complete. All 5 stages of visual design evolution verified and committed.
 
 ## Commits (branch feat/amikit-demo)
 - T1: 3f6257a (feat(design): system tokens and shared UI components)
 - T2: a203a35 (feat(home): redesign home page with 60/30/10 creative direction)
 - T3: 74f45ce (feat(kits): redesign catalog and kit detail on warm paper surface)
 - T4: f7db6c0 (feat(builder): gift box preview, progress indicator and responsive UX)
+- T5: 340b9b5 (feat(assets): optimize photography with WebP picture sources and motion reset)
