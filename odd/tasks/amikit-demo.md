@@ -1,0 +1,35 @@
+# amikit-demo
+
+## Objective
+Build the AmiKit demo site (public + admin) per `docs/discovery.md` section 7 and `PRODUCT.md`. Local only; no deploy, no backend.
+
+## Constraints
+- Stack: Astro + React island for builder/admin interactivity. Data: JSON seed + `localStorage` behind a replaceable repository interface.
+- Strict TDD for domain logic. Runner: `vitest` (to be installed in T1). Source: orchestrator config (Strict TDD Mode enabled).
+- Artifacts in English; UI copy in neutral Argentine Spanish (the site's audience). Never promise installments, online payment, or computed shipping.
+- Unconfirmed products are labeled as examples. Kit recipes/prices from `asset/` are client-provided.
+- Visual world: pinned by brand (see PRODUCT.md Brand Commitments). Surface brief holds the direction contract.
+- Git: project is NOT a git repository, so work-unit commits are pending (user decision).
+- ~400 changed lines per task is a planning heuristic only.
+
+## Authorized scope
+Local file creation under `/home/quena/Documentos/amikit` (src, public, tests, config). No remote operations.
+
+## Tasks
+- [x] T1 (done 2026-11-30; evidence: `npm test` 68/68 passed, `npm run build` ok, re-run by parent; commit pending, no git repo) Scaffold + foundation: Astro+React+vitest, tokens/fonts, base layout, assets pipeline, domain (TDD: kit availability, pricing, price freeze, order code, reserve/release stock, WhatsApp message) + repository (JSON seed + localStorage). Route: delegated writer.
+- [x] T2 (done 2026-11-30; writer reported npm test 78/78, build 8 pages, screenshots 390/1280; parent spot-check at T3 start; commit pending) Public pages: home, kit catalog, kit detail (+ "use as base" link). Route: delegated writer.
+- [x] T3 (done 2026-11-30; writer reported npm test 114/114, build 9 pages, browser-driven at 390/1280; commit pending) Builder island: product grid, search, pagination (only when > page size), variants display, live total, base recalculation notice. Route: delegated writer.
+- [x] T4 (done 2026-11-30; writer reported npm test 155/155, build 11 pages, browser-driven; WHATSAPP_PHONE in src/config.ts is a PLACEHOLDER; commit pending) Order flow: summary form (5 fields), draft kept on device, WhatsApp deep link with order code, confirmation page, order stored as Pending. Route: delegated writer.
+- [x] T5 (done 2026-11-30; npm test 213/213, build 15 pages, browser e2e; commit pending) Admin: catalog loading (desktop), stock + orders (mobile), confirm (reserve + assign variants), assemble, deliver, cancel (release). Route: delegated writer.
+- [x] T6 (done 2026-11-30; finish review: recapture -> fix (8 fixes) -> verdict ship at fix scope; DESIGN.md + .impeccable/design.json written; open: sold-out card state and admin 1280 detail/stock not captured; `seed: none (pinned)` disclosed) Finish: viewport captures, finish review, fixes, DESIGN.md. Route: reviewer + documenter.
+
+## Acceptance
+- `npm test` green; `npm run build` green.
+- All flows work end to end in the browser: pre-designed kit, custom kit, returning customer draft, use-as-base, admin confirm/assemble/deliver/cancel.
+- Mobile-first at 390px and desktop at 1280px with no overflow.
+
+## Progress
+- Created 2026-11-30. Engram mirror `odd/amikit-demo/tasks`: pending (tools not loaded this session).
+
+## Next step
+T1.
