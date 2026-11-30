@@ -69,7 +69,12 @@ export const ProductCard = memo(function ProductCard({ product, quantity, onChan
     <li className="product" data-sold-out={soldOut ? 'true' : undefined}>
       <div className="product-photo">
         {photo ? (
-          <img src={photo} alt="" width="240" height="240" loading="lazy" decoding="async" />
+          <picture>
+            {photo.endsWith('.jpg') && (
+              <source srcSet={photo.replace(/\.jpg$/, '.webp')} type="image/webp" />
+            )}
+            <img src={photo} alt="" width="240" height="240" loading="lazy" decoding="async" />
+          </picture>
         ) : (
           <PhotoPlaceholder />
         )}

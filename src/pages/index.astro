@@ -354,14 +354,17 @@ const steps = [
               <li class="polaroid-item">
                 <figure class="polaroid-card" style={`--tilt: ${photo.tilt}deg`}>
                   <div class="polaroid-frame">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      width="960"
-                      height="1280"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <picture>
+                      <source srcset={photo.src.replace(/\.jpg$/, '.webp')} type="image/webp" />
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width="960"
+                        height="1280"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                   </div>
                   <figcaption class="polaroid-caption">{photo.caption}</figcaption>
                 </figure>

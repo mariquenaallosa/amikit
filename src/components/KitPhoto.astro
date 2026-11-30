@@ -9,21 +9,25 @@ interface Props {
   sizes?: string;
 }
 const { src, alt, caption, tilt = 0, eager = true, sizes } = Astro.props;
+const webpSrc = src && src.endsWith('.jpg') ? src.replace(/\.jpg$/, '.webp') : null;
 ---
 
 <figure class="print" style={`--tilt: ${tilt}deg`}>
   <div class="frame">
     {
       src ? (
-        <img
-          src={src}
-          alt={alt}
-          width="960"
-          height="1280"
-          sizes={sizes}
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-        />
+        <picture>
+          {webpSrc && <source srcset={webpSrc} type="image/webp" sizes={sizes} />}
+          <img
+            src={src}
+            alt={alt}
+            width="960"
+            height="1280"
+            sizes={sizes}
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </picture>
       ) : (
         <div class="placeholder" role="img" aria-label={`${alt}. Foto próximamente.`}>
           <svg viewBox="0 0 120 160" aria-hidden="true">
@@ -106,5 +110,12 @@ const { src, alt, caption, tilt = 0, eager = true, sizes } = Astro.props;
     font-size: 1.375rem;
     line-height: 1.1;
     text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .print {
+      transform: none !important;
+      transition: none !important;
+    }
   }
 </style>
